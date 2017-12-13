@@ -17,13 +17,13 @@ The `Config` type mirrors the YAML configuration file structure. There is not mu
 
 The `MetaResponse` stores information about a website HTTP response, such as response time, HTTP code, etc. The method `WatchWebsites()` allows to automate requesting of websites by launching separate goroutines for each one, and putting the `MetaResponse` in a common channel.
 
-For maximum accuracy, the response time is computed ignoring DNS Lookup and TLS handshake, thanks to `httptrace` capabilities (it is precisely defined as the duration between the end of connection establishment and the first byte received).
+For maximum accuracy, the response time is computed ignoring DNS Lookup and TLS handshake, thanks to `httptrace` capabilities (it is precisely defined as the duration between the end of connection establishment and the first response byte received).
 
 ## Storing responses
 
-The `respMap` and `safeData` types are provided through constructors as a thread-safe way to store `MetaResponse`. Indeed, there is a high chance (like in the proposed logic) that the structure which stores response is accessed concurrently, *e.g.* one writer who fetch the channel and multiple who compute metrics over different timeframes.
+`respMap` and `safeData` types are provided through constructors as a thread-safe way to store `MetaResponse`. Indeed, there is a high chance (like in the proposed logic) that the structure which stores response is accessed concurrently, *e.g.* one writer who fetch the channel and multiple readers who compute metrics over different timeframes.
 
-`safeData` provides a `Mutex` for accessing the responses, and `respMap` is just an alias for `map[string]*safeData`.
+`safeData` provides a `Mutex` and `respMap` is just an alias for `map[string]*safeData`.
 
 ## Computing and storing metrics
 
@@ -35,15 +35,15 @@ The types `WebMetric` and `WebMetrics` are wrappers ; respectively the associati
 
 ## Report computed metrics
 
-One metrics have been computed, and stored in packed structure (`WebMetrics`), they are ready to be **reported**, *i.e.* formatted and written.
+One metrics have been computed and stored in packed structure (`WebMetrics`), they are ready to be **reported**, *i.e.* formatted and written.
 
 The type `Reporter` does that with the exposed method `Report([]WebMetrics)`. This is kind of *batch reporting*, *i.e.* reporting multiple metrics for multiple websites and multiple timeframes in one call.
 
-`Reporter` have a `Formatter` field and a `*log.Logger` field to be as generic as possible. `Formatter` is an interface which describe what a formatter should do : 
+`Reporter` have a `Formatter` field and a `*log.Logger` field to be as generic as possible. `Formatter` is an interface which describes what a formatter should do : 
 
 * Format a single metric and its result ;
 * Format a bunch of metrics ;
-* Provide a surrounding prefix/suffix to multiple metrics.
+* Provide a surrounding prefix/suffix.
 
 To illustrate the flexibility of `Formatter`, two are implemented : a `DefaultFormatter`, which formats metric in logging style, and a `XMLFormatter`, allowing ulterior parsing and processing.
 
@@ -58,9 +58,9 @@ All the components presented above allow to watch websites, compute metrics and 
 * Implementing an alerting logic, which warns the user when a website is down and keeps trace of recovery events (this is actually done) ;
 * Sending metrics by calling an API ;
 * Logging meta-metrics, such as maximum response time of all websites since the beginning ;
-* Provided warning when HTTP response code suddenly changes.
+* Issuing warning when HTTP response code suddenly changes (this is actually shown [here](https://github.com/Chostakovitch/MicroMon/wiki/Proof-of-scalability#adding-a-hook)
 
-These examples do not belong to reporting. As most of them require keeping trace of previous metrics, and as it is not the responsibility of the caller (which just send a new bunch of metrics), hooks are **closures**.
+These examples do not belong to reporting. As most of them require keeping trace of previous metrics, and as it is not the responsibility of the caller (which just sends a new bunch of metrics), hooks are **closures**.
 
 The interface `Hooker` just contains a method which returns a `Hook`, closed by a configuration (`Config`). This allows to configure hooks behavior in the YAML file.
 
