@@ -4,9 +4,7 @@ MicroMon is a micro application written in Go to monitor performance and availab
 
 It has been built to be easily scalable and quite modular. For example, one could add a new metric by just describing it in code and it will be directly usable, without modifying core code. Also, most of the behavior of MicroMon is specified by the configuration file, allowing flexibility.
 
-Even if the default configuration runs MicroMon in console, a more abstract reporting system has been developed to make computation and reporting of Metrics independent. As an example, an XML formatter with a file writer is available.
-
-This wiki presents the main concepts of MicroMon, justifies choices of implementation, shows how one could easily extends the app and explains how to use it.
+Even if the default configuration runs MicroMon in console, a more abstract reporting system has been developed to make metrics computation and reporting of independents. As an example, an XML formatter along with a file writer is provided.
 
 MicroMon uses [YAML library for Go](https://github.com/go-yaml/yaml) and a [hacky way to pretty-print XML](https://stackoverflow.com/a/21117347/4384927).
 
