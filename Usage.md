@@ -46,7 +46,7 @@ availthreshold: 80
 
 The example is almost self-explained. All field names but **must be lowercase**. 
 
-* `websites` : name and URL are mandatory, interval is optional **if** the `defaultInterval` field is set. You can add as many websites as you want.
+* `websites` : name and URL are mandatory, interval is optional **if** the `defaultinterval` field is set. You can add as many websites as you want.
 * `metrics` : names of the metrics you wish to compute for the set of websites. Can be empty. Only those of this example are currently implemented.
 * `hooks` : name of the hooks to execute on computed metrics. For more explanations see [hooks](https://github.com/Chostakovitch/MicroMon/wiki/Architecture#doing-extra-work-on-metrics). The only hook currently implemented is `alert`, which provide unavailability and recovery detection and reporting.
 * `format` and `report` : optional fields. If not specified, the metrics are formatted in log fashion and reported in console. This example shows how to use an XML formatter and write metrics to a file named `out.log`.
