@@ -3,9 +3,9 @@
 MicroMon is meant to be easily extended, as we try to demonstrate here. We show how to add and use a new configuration field, a new metric and a new hook, along with a new formatter.
 
 We show how to implement the following : 
-* [New configuration field](#adding-a-configuration-parameter)
+* [Configuration list field](#adding-a-configuration-parameter)
 * [Standard deviation for response time](#adding-a-metric)
-* [Watching changing in HTTP code](#adding-a-hook)
+* [Watching changes in HTTP code](#adding-a-hook)
 * [Create a minimal formatter](#adding-a-formatter)
 
 ## Adding a configuration parameter
@@ -17,7 +17,7 @@ Go to `config.go` file, and add the following to `Config` struct :
 WarningCode int
 ```
 
-You can now use `warningcode` (**lowercase**) is configuration file. If you want to warn for multiple HTTP code, just change the line to : 
+You can now use `warningcode` (**lowercase**) is configuration file. If you want to warn for multiple HTTP codes, just change the line to : 
 
 ```go
 WarningCodes []int
@@ -97,11 +97,11 @@ metrics:
 	Standard deviation of response time : 112.050
 ```
 
-We can conclude than GitHub response time is pretty stable at the time.
+We can conclude than GitHub response time is quite stable at the time.
 
 ## Adding a hook
 
-Let's add a hook which warns the user when a website HTTP response code changes. More precisely, we talk about the code which has the greatest occurrence. For example, if I suddenly `HTTP 404 Not Found` in great quantity, we want to report it without affecting the metric reporting itself. 
+Let's add a hook which warns the user when a website HTTP response code changes. More precisely, we talk about the code which has the greatest occurrence. For example, if `HTTP 404 Not Found` are suddenly issued in great quantity, we want to report it without affecting the metric reporting itself. 
 
 Go to the `hooks.go` file and add the following code the create the hook logic : 
 
@@ -151,7 +151,7 @@ case "code":
 }
 ```
 
-That's it ! Let's test it works as expected. 
+That's it ! Let's test if it works as expected. 
 
 * Build a dummy local web server which starts by responding with `200` code, and after 10 seconds, switch to `404` code.
 ```go
