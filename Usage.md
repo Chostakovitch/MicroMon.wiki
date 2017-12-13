@@ -39,12 +39,12 @@ hooks:
 format: xml
 report: out.log
 
-defaultInterval: 10
+defaultinterval: 10
 timeout: 3
-availThreshold: 80
+availthreshold: 80
 ```
 
-The example is almost self-explained.
+The example is almost self-explained. All field names but **must be lowercase**. 
 
 * `websites` : name and URL are mandatory, interval is optional **if** the `defaultInterval` field is set. You can add as many websites as you want.
 * `metrics` : names of the metrics you wish to compute for the set of websites. Can be empty. Only those of this example are currently implemented.
