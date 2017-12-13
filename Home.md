@@ -10,6 +10,12 @@ This wiki presents the main concepts of MicroMon, justifies choices of implement
 
 MicroMon uses [YAML library for Go](https://github.com/go-yaml/yaml) and a [hacky way to pretty-print XML](https://stackoverflow.com/a/21117347/4384927).
 
+* [How to use MicroMon](https://github.com/Chostakovitch/MicroMon/wiki/Usage)
+* [Architecture and implementation details](https://github.com/Chostakovitch/MicroMon/wiki/Architecture)
+* [How to extend MicroMon with examples](https://github.com/Chostakovitch/MicroMon/wiki/Proof-of-scalability)
+* [Alerting logic test](https://github.com/Chostakovitch/MicroMon/wiki/Testing)
+* [What could be improved and how](https://github.com/Chostakovitch/MicroMon/wiki/Improvements)
+
 ## Specifications
 
 ### Overview
