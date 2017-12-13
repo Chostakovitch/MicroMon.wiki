@@ -1,4 +1,4 @@
-Some sides of MicroMon could be improved, concerning design and performances. This sections lists some of them and propose solutions.
+Some sides of MicroMon could be improved, concerning design and performances. This section lists some of them and propose solutions.
 
 #### Space complexity
 
@@ -56,6 +56,10 @@ Exposed methods of `micromon` package can be used individually, which is quite g
 As some parts of MicroMon are conceptually general-purposed, *i.e.* computing metrics, watching websites, reporting results... they should not depends on contextual types like `Config`.
 
 The solution is to create separates packages for some parts of MicroMon, like the website watcher, which takes standard types arguments. 
+
+#### Lack of tests
+
+No unitary tests are provided. The only "test" is the alerting logic test, which is basically just a simulation which forces to modify hook code to work.
 
 #### Importing or exporting website responses
 
