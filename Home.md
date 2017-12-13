@@ -2,7 +2,7 @@
 
 MicroMon is a micro application written in Go to monitor performance and availabilities of websites. It has been written for an internship application.
 
-It has been built to be easily scalable and quite modular. For example, one could add a new metric by just describing it in code and it will be directly usable, without modifying core code. Also, most of the behavior of MicroMon is specified by the configuration file, allowing flexibility.
+It has been built to be easily scalable. For example, one could add a new metric by just describing it in code and it will be directly usable, without modifying core code. Also, most of the behavior of MicroMon is specified by the configuration file, allowing flexibility.
 
 Even if the default configuration runs MicroMon in console, a more abstract reporting system has been developed to make metrics computation and reporting of independents. As an example, an XML formatter along with a file writer is provided.
 
