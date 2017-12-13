@@ -48,11 +48,11 @@ The example is almost self-explained. All field names but **must be lowercase**.
 
 * `websites` : name and URL are mandatory, interval is optional **if** the `defaultInterval` field is set. You can add as many websites as you want.
 * `metrics` : names of the metrics you wish to compute for the set of websites. Can be empty. Only those of this example are currently implemented.
-* `hooks` : name of the hooks to execute on computed metrics. For more explanations see **TODO lien**. The only hook currently implemented is `alert`, which provide unavailability and recovery detection and reporting.
-* `format` and `report` : optional fields. If not specified, the metrics are formatted in a log-fashion and reported in console. This example shows how to use an XML formatter and write metrics to a file named `out.log`
-* `defaultInterval` : optional integer field **only if** all websites have a proper check interval. It is a default fallback.
+* `hooks` : name of the hooks to execute on computed metrics. For more explanations see [hooks](https://github.com/Chostakovitch/MicroMon/wiki/Architecture#doing-extra-work-on-metrics). The only hook currently implemented is `alert`, which provide unavailability and recovery detection and reporting.
+* `format` and `report` : optional fields. If not specified, the metrics are formatted in log fashion and reported in console. This example shows how to use an XML formatter and write metrics to a file named `out.log`.
+* `defaultinterval` : optional integer field **only if** all websites have a proper check interval. It is a default fallback.
 * `timeout` : **mandatory** integer field which defines a timeout for websites responses. If the timeout is reached, website is considered to be unavailable at the time (this does not stop measuring).
-* `availThreshold` : a integer dirty field (which should belong to alert hook) to specify the threshold behind which a website is considered to be unavailable (in the last two minutes).
+* `availthreshold` : a integer dirty field (which should belong to alert hook) to specify the threshold behind which a website is considered to be unavailable (in the last two minutes). Here it is 80%.
 
 ## Using as a library
 
@@ -116,7 +116,7 @@ This prints `Average response time (ms) : 166.124`.
 
 #### Reporting metrics
 
-This final example shows how to compute and report multiple metrics on multiple websites for a given timeframe. Let's take the same example as before, GitHub website.
+This final example shows how to compute and report multiple metrics on multiple websites for a given timeframe. Let's take the same example as before, GitHub website. This example is thread-safe, even is `data` is used is other goroutine.
 Here we write metrics formatted with XML in console (usually done in file).
 
 ```go
