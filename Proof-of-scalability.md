@@ -153,7 +153,7 @@ case "code":
 
 That's it ! Let's test if it works as expected. 
 
-* Build a dummy local web server which starts by responding with `200` code, and after 10 seconds, switch to `404` code.
+* Build a dummy local web server which starts by responding with `200` code, and after 10 seconds, switches to `404` code.
 ```go
 changeCode := false
 http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
