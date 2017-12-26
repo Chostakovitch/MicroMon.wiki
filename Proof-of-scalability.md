@@ -34,7 +34,7 @@ warningcodes:
 
 ## Adding a metric
 
-Let's say we want to compute standard deviation for response time, for example to detect strong variations (maybe the server have a lot of simultaneous requests, maybe it has a bug...).
+Let's say we want to compute standard deviation for response time, for example to detect strong variations (maybe the server has a lot of simultaneous requests, maybe it has a bug...).
 
 Go to `metrics.go` file and add the following code to create the metric logic : 
 
